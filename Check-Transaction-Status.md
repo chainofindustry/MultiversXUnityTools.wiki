@@ -1,6 +1,6 @@
 ## Check Transaction Status Instructions
 ### Overview
-After a transaction is submitted to blockchain (see [Send EGLD Transaction](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/wiki/Send-EGLD-Transaction)), it takes some time for a validator to process it. An app needs to check if that transaction was successfully processed or not before continuing execution. This section shows how to check the status of a submitted transaction. 
+After a transaction is submitted to the blockchain (see [Send EGLD Transaction](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/wiki/Send-EGLD-Transaction)), it takes some time for a validator to process it. An app needs to check if that transaction was successfully processed or not before continuing execution. This section shows how to check the status of a submitted transaction. 
 
 ### Parameter Setup
 To check the status of a transaction this API method will be used:
@@ -55,6 +55,6 @@ private void BlockchainTransactionListener(ElrondUnityTools.OperationStatus oper
 }
 
 ```
-This concludes the check transaction status Unity tutorial.
+This concludes the Check Transaction Status Unity tutorial.
 
 Recommended next: [Send ESDT Transaction](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/wiki/Send-ESDT-Transaction)
