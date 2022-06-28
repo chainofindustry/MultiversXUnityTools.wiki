@@ -1,7 +1,7 @@
 ## Sign and Send EGLD Transaction Instructions
 
 ### Overview
-This section shows you how to send an EGLD transaction to Maiar app for signing and to broadcast it on the blockchain. To be able to send transactions a user needs to be already connected. See the [Connect Maiar](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/wiki/Connect-Maiar) section on how to connect the user wallet.
+This section shows you how to send an EGLD transaction to the Maiar app for signing and broadcasting it on the blockchain. To be able to send transactions, a user needs to be already connected. See the [Connect Maiar](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/wiki/Connect-Maiar) section on how to connect the user wallet.
 
 ### Parameter setup
 To send a transaction this API method will be used
@@ -46,8 +46,8 @@ private void SigningStatusListener(ElrondUnityTools.OperationStatus operationSta
 
 ```
 
-After SendTransaction is called the Maiar app will receive a notification to sign the transaction. If the user decides to approve the transaction, the signature will be automatically applied and the transaction will be sent automatically to Elrond Blockchain for processing. In this case an **operationStatus** of **Complete** will be received.
-If the user declines to sign, or an error occurs, an **operationStatus** of **Error** will be received.
+After SendTransaction is called, the Maiar app will receive a notification to sign the transaction. If the user decides to approve the transaction, the signature will be automatically applied, and the transaction will be sent automatically to Elrond Blockchain for processing. In this case, an **operationStatus** of **Complete** will be received.
+If the user declines to sign or an error occurs, an **operationStatus** of **Error** will be received.
 
 This concludes the send EGLD transaction Unity tutorial.
 
