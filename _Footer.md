@@ -1,2 +1,2 @@
-## Contact
-[Twitter](https://twitter.com/ElrondUnityDev)
+### Contact & Feedback
+[Twitter: @ElrondUnityDev](https://twitter.com/ElrondUnityDev)
