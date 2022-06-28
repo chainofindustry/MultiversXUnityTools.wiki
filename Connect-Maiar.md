@@ -28,6 +28,8 @@ Mainnet: https://api.elrond.com/
 
 **TODO** Automatically select the APIs based on networkType enum
 
+***
+
 2. **App Display properties inside Maiar**
  
 This is also done inside [Constants.cs](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/blob/main/Assets/ElrondUnityTools/Scripts/Constants.cs) file
@@ -38,3 +40,18 @@ public const string appIcon = "https://vilas.edu.vn/wp-content/uploads/2019/07/S
 public const string appName = "Chain of Industry";
 public const string appWebsite= "http://chainofindustry.com/";
 ```
+
+This is the view from the Maiar login prompt:
+
+![MaiarLogin](https://gleygames.com/blockchain/MaiarProperties.jpg)
+
+***
+
+
+3. **Create an image for QRCode**
+
+This step is needed only if the Unity app does not run on a mobile device with the Maiar app already installed.
+
+For the QR code to be displayed an empty image component needs to be created.
+
+
