@@ -1,11 +1,11 @@
 ## Connect Maiar Instructions
 
 ### Overview
-This section is a step by step guide to connect an Elrond wallet to a Unity app using the Maiar app.
+This section is a step-by-step guide to connect an Elrond wallet to a Unity app using the Maiar app.
 
 1. **Setup Network Configuration**
 
-First step is to select the network to use: Devnet, Testnet or Mainnet and the APIs.
+The first step is to select the network to use: Devnet, Testnet or Mainnet and the APIs.
 
 This is done inside [Constants.cs](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/blob/main/Assets/ElrondUnityTools/Scripts/Constants.cs) file
 ```C#
@@ -52,7 +52,7 @@ This is the view from the Maiar login prompt:
 
 This step is needed only if the Unity app does not run on a mobile device with the Maiar app already installed.
 
-For the QR code to be displayed an empty Image component needs to be created as shown bellow. 
+For the QR code to be displayed, an empty Image component needs to be created, as shown below. 
 
 ![QRCode](https://gleygames.com/blockchain/QRCode.PNG)
 
@@ -86,7 +86,7 @@ private void OnDisconnected()
 }
 ``` 
 
-After the Connect method is called a web socket will be created to communicate with the Maiar app and a QR code will be automatically generated on that blank image from point 3. After the QR code is scanned and the login is approved inside Maiar, the **OnConnected** callback will be triggered.
+After the Connect method is called, a web socket will be created to communicate with the Maiar app, and a QR code will be automatically generated on that blank image from point 3. After the QR code is scanned and the login is approved inside Maiar, the **OnConnected** callback will be triggered.
 
 
 ***
@@ -94,7 +94,7 @@ After the Connect method is called a web socket will be created to communicate w
 
 The QR code cannot be scanned if the Maiar app is on the same device, so a method called Deep Linking needs to be used to communicate directly with the Maiar app.
 
-After the Connect method from previous point is called, from the Unity app this method needs to be called to trigger the login prompt inside Maiar:
+After the Connect method from the previous point is called, from the Unity app, this method needs to be called to trigger the login prompt inside Maiar:
 ```C#
 ElrondUnityTools.Manager.DeepLinkLogin();
 ``` 
