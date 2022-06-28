@@ -1,1 +1,1 @@
-## Sign and Send EGLD transaction instructions
+## Sign and Send EGLD Transaction Instructions
