@@ -59,7 +59,7 @@ ElrondUnityTools.Manager.DeepLinkLogin();
 ```
 
 ***
-### Send Transaction
+### Send EGLD Transaction
 Send an EGLD transaction for signing to the Maiar wallet. After the signing the transaction will be automatically broadcasted to the blockchain.
 ```C# 
 /// <param name="destinationAddress">The erd address of the receiver</param>
@@ -90,6 +90,38 @@ private void SigningStatusListener(ElrondUnityTools.OperationStatus operationSta
 ```
 
 ***
+### Send ESDT Transaction
+Send an ESDT transaction for signing to the Maiar wallet. After the signing the transaction will be automatically broadcasted to the blockchain.
+```C# 
+/// <param name="destinationAddress">The erd address of the receiver</param>
+/// <param name="token">Token to send</param>
+/// <param name="amount">Amount of token to send(in decimals)</param>
+/// <param name="TransactionStatus">Callback to track the status of the transaction. At complete, the message will be the transaction hash</param>
+public static void SendESDTTransaction(string destinationAddress, ESDTToken token, string amount, UnityAction<OperationStatus, string> TransactionStatus)
+```
+Usage example:
+```C#
+//Method call
+ElrondUnityTools.Manager.SendESDTTransaction("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf",ElrondUnityTools.SupportedESDTTokens.USDC, "0.1", SigningStatusListener);
+
+/// <summary>
+/// Track the status of the signing transaction
+/// </summary>
+/// <param name="operationStatus"></param>
+/// <param name="message">if the operation status is complete, the message is the txHash</param>
+private void SigningStatusListener(ElrondUnityTools.OperationStatus operationStatus, string message)
+{
+    if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+    {
+        //save transaction hash
+        //txHash = message;
+        //check transaction status
+    }
+}
+```
+
+***
+
 ### Check Transaction Status
 Check the status of a specific transaction (it is processed or not by the blockchain)
 ```C#
