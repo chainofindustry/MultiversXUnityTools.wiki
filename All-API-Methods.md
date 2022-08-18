@@ -122,6 +122,78 @@ private void SigningStatusListener(ElrondUnityTools.OperationStatus operationSta
 
 ***
 
+### Load wallet NFTs
+Load metadata from all NFT properties from the connected wallet. From the metadata the media files can be downloaded
+```C# 
+/// <param name="LoadNFTsComplete">Callback triggered on load finish. Receives the metadata for each NFT as parameter</param>
+public static void LoadWalletNFTs(UnityAction<OperationStatus, string, NFTMetadata[]> LoadNFTsComplete)
+```
+Usage example:
+```C#
+//Method call
+ElrondUnityTools.Manager.LoadWalletNFTs(LoadNFTComplete);
+
+/// <summary>
+/// Listener triggered when NFT metadata is loaded
+/// </summary>
+/// <param name="operationStatus">Completed, In progress or Error</param>
+/// <param name="message">additional message</param>
+/// <param name="allNfts">All metadata properties serialized as NFTMetadata type</param>
+private void LoadNFTComplete(ElrondUnityTools.OperationStatus operationStatus, string message, ElrondUnityTools.NFTMetadata[] allNfts)
+{
+      nftStatus.text = operationStatus + " " + message;
+      this.allNfts = allNfts;
+      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      {
+            //after all metadata is loaded display the NFTs
+            for (int i = 0; i < allNfts.Length; i++)
+            {
+                  DisplayNft(allNfts[i]);
+            }
+      }
+      else
+      {
+            Debug.Log(operationStatus + " " + message);
+      }
+}
+```
+
+***
+
+### Send NFT Transaction
+Send an NFT to the destination address. After the signing the transaction will be automatically broadcasted to the blockchain.
+```C# 
+/// <param name="destinationAddress">the address to send the NFT to</param>
+/// <param name="collectionIdentifier">the collection ID</param>
+/// <param name="nftNonce">nonce of the NFT, you can get it from metadata</param>
+/// <param name="quantity">number of units to send</param>
+/// <param name="TransactionStatus">Callback to check the transaction status</param>
+public static void SendNFT(string destinationAddress, string collectionIdentifier, int nftNonce, int quantity, UnityAction<OperationStatus, string> TransactionStatus)
+```
+Usage example:
+```C#
+//Method call
+ElrondUnityTools.Manager.SendNFT("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf", "ADT-8daf0d", 3560, 1, CompleteListener);
+
+/// <summary>
+/// Track the status of the send NFT transaction
+/// </summary>
+/// <param name="operationStatus">Completed, In progress or Error</param>
+/// <param name="message">if the operation status is complete, the message is the txHash</param>
+private void CompleteListener(ElrondUnityTools.OperationStatus operationStatus, string message)
+{
+      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      {
+           //save transaction hash
+           //txHash = message;
+           //check transaction status
+      }
+}
+```
+
+***
+
+
 ### Check Transaction Status
 Check the status of a specific transaction (it is processed or not by the blockchain)
 ```C#
