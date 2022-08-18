@@ -141,8 +141,6 @@ ElrondUnityTools.Manager.LoadWalletNFTs(LoadNFTComplete);
 /// <param name="allNfts">All metadata properties serialized as NFTMetadata type</param>
 private void LoadNFTComplete(ElrondUnityTools.OperationStatus operationStatus, string message, ElrondUnityTools.NFTMetadata[] allNfts)
 {
-      nftStatus.text = operationStatus + " " + message;
-      this.allNfts = allNfts;
       if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
       {
             //after all metadata is loaded display the NFTs
