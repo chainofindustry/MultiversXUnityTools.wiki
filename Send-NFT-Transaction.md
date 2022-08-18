@@ -111,12 +111,16 @@ private void CompleteListener(ElrondUnityTools.OperationStatus operationStatus, 
 {
       if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
       {
-           //save transaction hash
-           //txHash = message;
-           //check transaction status
+           // store the transaction hash for later use
+           txHash = message;
+           //check the status of the transaction. More details in Check Transaction Status section
+           ElrondUnityTools.Manager.CheckTransactionStatus(txHash, BlockchainTransactionListener, 6);
       }
 }
 ```
+After SendNFT is called, the Maiar app will receive a notification to sign the transaction. If the user decides to approve the transaction, the signature will be automatically applied, and the transaction will be sent automatically to Elrond Blockchain for processing. In this case, an **operationStatus** of **Complete** will be received.
+If the user declines to sign or an error occurs, an **operationStatus** of **Error** will be received.
 
+This concludes the send NFT transaction Unity tutorial.
 
 Recommended next: [Interacting with Smart Contracts](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/wiki/Interacting-with-Smart-Contracts)
