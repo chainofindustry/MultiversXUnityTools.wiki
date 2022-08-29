@@ -60,7 +60,7 @@ ElrondUnityTools.Manager.DeepLinkLogin();
 
 ***
 ### Send EGLD Transaction
-Send an EGLD transaction for signing to the Maiar wallet. After the signing the transaction will be automatically broadcasted to the blockchain.
+Send an EGLD transaction for signing to the Maiar wallet. After the signing, the transaction is automatically broadcasted to the blockchain.
 ```C# 
 /// <param name="destinationAddress">The erd address of the receiver</param>
 /// <param name="amount">Amount of EGLD to send(in decimals)</param>
@@ -91,7 +91,7 @@ private void SigningStatusListener(ElrondUnityTools.OperationStatus operationSta
 
 ***
 ### Send ESDT Transaction
-Send an ESDT transaction for signing to the Maiar wallet. After the signing the transaction will be automatically broadcasted to the blockchain.
+Send an ESDT transaction for signing to the Maiar wallet. After the signing the transaction is automatically broadcasted to the blockchain.
 ```C# 
 /// <param name="destinationAddress">The erd address of the receiver</param>
 /// <param name="token">Token to send</param>
@@ -123,7 +123,7 @@ private void SigningStatusListener(ElrondUnityTools.OperationStatus operationSta
 ***
 
 ### Load wallet NFTs
-Load metadata from all NFT properties from the connected wallet. From the metadata the media files can be downloaded
+Load metadata from all NFT properties from the connected wallet. From the metadata, the media files can be downloaded.
 ```C# 
 /// <param name="LoadNFTsComplete">Callback triggered on load finish. Receives the metadata for each NFT as parameter</param>
 public static void LoadWalletNFTs(UnityAction<OperationStatus, string, NFTMetadata[]> LoadNFTsComplete)
@@ -159,7 +159,7 @@ private void LoadNFTComplete(ElrondUnityTools.OperationStatus operationStatus, s
 ***
 
 ### Send NFT Transaction
-Send an NFT to the destination address. After the signing the transaction will be automatically broadcasted to the blockchain.
+Send an NFT to the destination address. After the signing, the transaction is automatically broadcasted to the blockchain.
 ```C# 
 /// <param name="destinationAddress">the address to send the NFT to</param>
 /// <param name="collectionIdentifier">the collection ID</param>
@@ -192,7 +192,7 @@ private void CompleteListener(ElrondUnityTools.OperationStatus operationStatus, 
 ***
 
 ### Query a Smart Contract
-To get any information about SC a query needs to be performed
+To get any information about SC, a query needs to be performed.
 ```C#
 /// <summary>
 /// Make a smart contract query
@@ -246,7 +246,7 @@ private void QueryComplete(ElrondUnityTools.OperationStatus operationStatus, str
 ***
 
 ### Call a Smart Contract Method
-To be able to call a Smart Contract method, that method call must be made inside a transaction that needs to be signed.
+A Smart Contract method call will execute a code inside the Smart Contract. The data payload of the transaction delivers these calls to the blockchain so it needs to be signed by the user.
 ```C#
 /// <summary>
 /// Call a smart contract method
@@ -314,7 +314,7 @@ private void SCTransactionListener(ElrondUnityTools.OperationStatus operationSta
 ***
 
 ### Check Transaction Status
-Check the status of a specific transaction (it is processed or not by the blockchain)
+Check the status of a specific transaction (whether it is processed or not by the blockchain)
 ```C#
 /// <param name="txHash">The hash of the transaction obtained after signing</param>
 /// <param name="TransactionStatus">Callback to track the result</param>
