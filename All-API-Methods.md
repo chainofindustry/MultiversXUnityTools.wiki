@@ -191,6 +191,127 @@ private void CompleteListener(ElrondUnityTools.OperationStatus operationStatus, 
 
 ***
 
+### Query a Smart Contract
+To get any information about SC a query needs to be performed
+```C#
+/// <summary>
+/// Make a smart contract query
+/// </summary>
+/// <param name="scAddress">The address of the smart contract</param>
+/// <param name="methodName">The method to call</param>
+/// <param name="args">The list of arguments</param>
+/// <param name="QueryComplete">Callback to get the result of the query after finished</param>
+public static void MakeSCQuery(string scAddress, string methodName, string[] args, UnityAction<OperationStatus, string, SCData> QueryComplete)
+{
+      ConnectionManager.Instance.MakeSCQuery(scAddress, methodName, args, QueryComplete);
+}
+```
+Usage example:
+```C#
+//Method call. This will call the getSum method from the above SC
+//If the method you are calling has no parameters, send null as a param 
+ElrondUnityTools.Manager.MakeSCQuery("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "getSum", null, QueryComplete);
+
+/// <summary>
+/// Triggered when Smart contract query is complete
+/// </summary>
+/// <param name="operationStatus">Completed, In progress or Error</param>
+/// <param name="message">additional message</param>
+/// <param name="data">deserialized returned data</param>
+private void QueryComplete(ElrondUnityTools.OperationStatus operationStatus, string message, ElrondUnityTools.SCData data)
+{
+      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      {
+            //the returned data is an array(I do not know at this point how to create a SC that returns an Array of data instead of a single element)
+            string encodedText = data.returnData[0];
+
+            //convert the received data to bytes
+            byte[] bytes = Convert.FromBase64String(encodedText);
+
+            //convert the bytes array so hex
+            string hexString = Erdcsharp.Domain.Helper.Converter.ToHexString(bytes);
+
+            //convert the hex string to your data type(int, float, string, etc) 
+            //in this case the return data is an int
+            int result = Convert.ToInt64(hexString, 16);
+            Debug.Log(result);
+      }
+      else
+      {
+            Debug.LogError(message);
+      }
+}
+```
+
+***
+
+### Call a Smart Contract Method
+To be able to call a Smart Contract method, that method call must be made inside a transaction that needs to be signed.
+```C#
+/// <summary>
+/// Call a smart contract method
+/// </summary>
+/// <param name="scAddress">The address of the smart contract</param>
+/// <param name="methodName">The method to call</param>
+/// <param name="CallStatus">Callback to get the result of the call</param>
+/// <param name="args">The list of arguments, can be numeric or string</param>
+public static void CallSCMethod(string scAddress, string methodName, UnityAction<OperationStatus, string> CallStatus, params object[] args)
+{
+      ConnectionManager.Instance.CallSCMethod(scAddress, methodName, CallStatus, args);
+}
+```
+Usage example:
+```C#
+//Method call
+ElrondUnityTools.Manager.CallSCMethod("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "add", CallStatus, 10);
+
+/// <summary>
+/// Listener for the call response
+/// </summary>
+/// <param name="operationStatus">Completed, In progress or Error</param>
+/// <param name="message">additional message</param>
+private void CallStatus(ElrondUnityTools.OperationStatus operationStatus, string message)
+{
+      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      {
+            //on operation status Complete the message is the transaction hash
+            txHash = message;
+            Debug.Log("Tx Hash: " + txHash);
+            //check the CheckTransactionStatus page for more info
+            ElrondUnityTools.Manager.CheckTransactionStatus(txHash, SCTransactionListener, 1);
+      }
+      if (operationStatus == ElrondUnityTools.OperationStatus.Error)
+      {
+            //do something
+      }
+}
+
+
+/// <summary>
+/// Listener for the SC transaction status 
+/// </summary>
+/// <param name="operationStatus">Completed, In progress or Error</param>
+/// <param name="message">additional message</param>
+private void SCTransactionListener(ElrondUnityTools.OperationStatus operationStatus, string message)
+{
+      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      {
+            if (message == "pending")
+            {
+                  ElrondUnityTools.Manager.CheckTransactionStatus(txHash, SCTransactionListener, 1);
+            }
+            else
+            {
+                  if (message == "success")
+                  {
+                        //do something 
+                  }
+            }
+      }
+}
+```
+
+***
 
 ### Check Transaction Status
 Check the status of a specific transaction (it is processed or not by the blockchain)
