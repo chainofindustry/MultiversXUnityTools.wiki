@@ -5,15 +5,15 @@ This section shows you how to load all NFTs from the connected wallet and send a
 
 ### Load wallet NFTs
 
-To load all NFTs from the connected wallet this method should be called:
+To load all NFTs from the connected wallet, this method should be called:
 ```C# 
 /// <param name="LoadNFTsComplete">Callback triggered on load finish. Receives the metadata for each NFT as parameter</param>
 public static void LoadWalletNFTs(UnityAction<OperationStatus, string, NFTMetadata[]> LoadNFTsComplete)
 ```
 
-This will load metadata from all NFTs from the connected wallet. From the metadata the media files can be downloaded, and all NFT properties can be extracted and used.
+This loads metadata from all NFTs from the connected wallet. The media files can be downloaded from the metadata, and all NFT properties can be extracted and used.
 
-To be more clear here is a full example usage:
+To be more clear, here is a full example of usage:
 ```C#
 //Method call
 ElrondUnityTools.Manager.LoadWalletNFTs(LoadNFTComplete);
@@ -44,7 +44,7 @@ private void LoadNFTComplete(ElrondUnityTools.OperationStatus operationStatus, s
 All NFT properties are available inside [NFTMetadata.cs](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/blob/main/Assets/ElrondUnityTools/Scripts/Json/NFTMetadata.cs)
 
 
-Here is a simple example on how to download and display the NFT thumbnail
+Here is a simple example of how to download and display the NFT thumbnail
 ```C#
 private void DisplayNft(ElrondUnityTools.NFTMetadata nFTMetadata)
 {
@@ -78,9 +78,9 @@ private IEnumerator LoadImage(string imageURL, Image displayComponent)
 }
 ```
 
-### Send NFT to external wallet
+### Send NFT to an external wallet
 
-To send an NFT transaction the following API method will be used:
+To send an NFT transaction, the following API method is used:
 ```C# 
 /// <param name="destinationAddress">the address to send the NFT to</param>
 /// <param name="collectionIdentifier">the collection ID</param>
@@ -91,11 +91,11 @@ public static void SendNFT(string destinationAddress, string collectionIdentifie
 ```
 Usage example:
 
-Check the following image for a better understanding on how to get the parameters:  
+Check the following image for a better understanding of how to get the parameters:  
 ![NFT Params](https://gleygames.com/blockchain/NFTParams.jpg)
 
-The nonce parameter shown is in hex format and it is needed in decimal format so use an external convertor like this to get it:  
-[Hex to Decimal Convertor](https://www.rapidtables.com/convert/number/hex-to-decimal.html)  
+The nonce parameter shown is in hex format, and it is needed in the decimal format, so use an external converter like this to get it:  
+[Hex to Decimal Converter](https://www.rapidtables.com/convert/number/hex-to-decimal.html)  
 0de8 in decimal = 3560
 ```C#
 //Method call
@@ -118,7 +118,7 @@ private void CompleteListener(ElrondUnityTools.OperationStatus operationStatus, 
       }
 }
 ```
-After SendNFT is called, the Maiar app will receive a notification to sign the transaction. If the user decides to approve the transaction, the signature will be automatically applied, and the transaction will be sent automatically to Elrond Blockchain for processing. In this case, an **operationStatus** of **Complete** will be received.
+After SendNFT is called, the Maiar app receives a notification to sign the transaction. If the user approves the transaction, the signature will be automatically applied, and the transaction will be sent to the Elrond Blockchain for processing. In this case, an **operationStatus** of **Complete** will be received.
 If the user declines to sign or an error occurs, an **operationStatus** of **Error** will be received.
 
 This concludes the send NFT transaction Unity tutorial.
