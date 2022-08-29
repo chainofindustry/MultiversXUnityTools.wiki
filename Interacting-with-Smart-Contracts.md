@@ -1,10 +1,10 @@
 ## Interacting with Smart Contracts Instructions
 
 ### Overview
-This section shows you how interact with Smart Contracts (SC) on Elrond Blockchain.To interact with a SC a user needs to be already connected. See the [Connect Maiar](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/wiki/Connect-Maiar) section on how to connect the user wallet.
+This section shows you how to interact with Smart Contracts (SC) on Elrond Blockchain. To interact with a SC, a user needs to be already connected. See the [Connect Maiar](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/wiki/Connect-Maiar) section on how to connect the user wallet.
 
 ### SC example
-For example purpose the following Adder SC will be used:
+For example purpose the following Adder SC is used:
 
 ```Rust
 #![no_std]
@@ -34,16 +34,16 @@ pub trait Adder
     }
 }
 ```
-The contract needs to be published on Elrond Network and you can get its address from Elrond Explorer 
+The contract needs to be published on Elrond Network, and you can get its address from Elrond Explorer 
 
-A SC has 3 main mathod types:  
+A SC has 3 main methods types:  
 
 **#[init]** Called automatically when SC is first deployed.  
-**#[view(methodName)]** used to query SC values. These methods do not require a transaction to call, usually they offer information about SC status and values stored.  
-**#[endpont]** SC execution methods, can be only called inside a transaction.  
+**#[view(methodName)]** Used to query SC values. These methods do not require a transaction to call. They usually offer information about SC status and values stored.  
+**#[endpont]** SC execution methods. They can only be called inside a transaction.  
 
 ### Query a Smart Contract
-To get any information about SC a query needs to be performed
+To get any information about SC, a query needs to be performed
 ```C#
 /// <summary>
 /// Make a smart contract query
@@ -57,9 +57,9 @@ public static void MakeSCQuery(string scAddress, string methodName, string[] arg
       ConnectionManager.Instance.MakeSCQuery(scAddress, methodName, args, QueryComplete);
 }
 ```
-Inside the QueryComplete method all the info related to the current query will be received. For a complete list of received info please check SCData class inside [QueryResponse.cs](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/blob/main/Assets/ElrondUnityTools/Scripts/Json/QueryResponse.cs)
+Inside the QueryComplete method all the inforomation related to the current query will be received. For a complete list of received info, please check SCData class inside [QueryResponse.cs](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/blob/main/Assets/ElrondUnityTools/Scripts/Json/QueryResponse.cs)
 
-To be more clear here is a full example usage:
+To be more clear, here is a full example of usage:
 ```C#
 //Method call. This will call the getSum method from the above SC
 //If the method you are calling has no parameters, send null as a param 
@@ -97,7 +97,7 @@ private void QueryComplete(ElrondUnityTools.OperationStatus operationStatus, str
 ```
 
 ### Call a Smart Contract Method
-To be able to call a Smart Contract method, that method call must be made inside a transaction that needs to be signed. From Unity a SC call looks like this:
+A Smart Contract method call will execute a code inside the Smart Contract. The data payload of the transaction delivers these calls to the blockchain so it needs to be signed by the user. From Unity, a SC call looks like this:
 ```C#
 /// <summary>
 /// Call a smart contract method
@@ -111,8 +111,8 @@ public static void CallSCMethod(string scAddress, string methodName, UnityAction
       ConnectionManager.Instance.CallSCMethod(scAddress, methodName, CallStatus, args);
 }
 ```
-A smart contract call works exactly like a simple transaction that on success results in a contract execution.  
-For more details here is a full example of calling the add method from the example contract and add 10 to the final sum:
+A smart contract call works exactly like a simple transaction that, on success, results in contract execution.  
+For more details, here is a full example of calling the 'add' method from the example contract, adding 10 to the final sum:
 ```C#
 //Method call
 ElrondUnityTools.Manager.CallSCMethod("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "add", CallStatus, 10);
@@ -163,10 +163,10 @@ private void SCTransactionListener(ElrondUnityTools.OperationStatus operationSta
 }
 ```
 
-After CallSCMethod is called, the Maiar app will receive a notification to sign the transaction. If the user decides to approve the transaction, the signature will be automatically applied, and the transaction will be sent automatically to Elrond Blockchain for processing. In this case, an operationStatus of Complete will be received. If the user declines to sign or an error occurs, an operationStatus of Error will be received.
+After CallSCMethod is called, the Maiar app receives a notification to sign the transaction. If the user approves the transaction, the signature will be automatically applied, and the transaction will be sent to the Elrond Blockchain for processing. In this case, an operationStatus of Complete is received. If the user declines to sign or an error occurs, an operationStatus of Error is received.
 
-With these two methods you will be able to interact with any SC from the Elrond Blockchain, you just need to input the parameters accordingly.  
+With these two methods, you are able to interact with any SC from the Elrond Blockchain. You just need to input the parameters accordingly.  
   
-This conlcudes the blockchain interaction section.  
+This concludes the blockchain interaction section.  
 
 Check: [All API Methods](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/wiki/All-API-Methods) 
