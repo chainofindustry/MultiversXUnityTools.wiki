@@ -34,6 +34,7 @@ pub trait Adder
     }
 }
 ```
+The contract needs to be published on Elrond Network and you can get its address from Elrond Explorer 
 
 A SC has 3 main mathod types:  
 
@@ -94,5 +95,78 @@ private void QueryComplete(ElrondUnityTools.OperationStatus operationStatus, str
       }
 }
 ```
+
+### Call a Smart Contract Method
+To be able to call a Smart Contract method, that method call must be made inside a transaction that needs to be signed. From Unity a SC call looks like this:
+```C#
+/// <summary>
+/// Call a smart contract method
+/// </summary>
+/// <param name="scAddress">The address of the smart contract</param>
+/// <param name="methodName">The method to call</param>
+/// <param name="CallStatus">Callback to get the result of the call</param>
+/// <param name="args">The list of arguments, can be numeric or string</param>
+public static void CallSCMethod(string scAddress, string methodName, UnityAction<OperationStatus, string> CallStatus, params object[] args)
+{
+      ConnectionManager.Instance.CallSCMethod(scAddress, methodName, CallStatus, args);
+}
+```
+A smart contract call works exactly like a simple transaction that on success results in a contract execution.  
+For more details here is a full example of calling the add method from the example contract and add 10 to the final sum:
+```C#
+//Method call
+ElrondUnityTools.Manager.CallSCMethod("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "add", CallStatus, 10);
+
+/// <summary>
+/// Listener for the call response
+/// </summary>
+/// <param name="operationStatus">Completed, In progress or Error</param>
+/// <param name="message">additional message</param>
+private void CallStatus(ElrondUnityTools.OperationStatus operationStatus, string message)
+{
+      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      {
+            //on operation status Complete the message is the transaction hash
+            txHash = message;
+            Debug.Log("Tx Hash: " + txHash);
+            //check the CheckTransactionStatus page for more info
+            ElrondUnityTools.Manager.CheckTransactionStatus(txHash, SCTransactionListener, 1);
+      }
+      if (operationStatus == ElrondUnityTools.OperationStatus.Error)
+      {
+            //do something
+      }
+}
+
+
+/// <summary>
+/// Listener for the SC transaction status 
+/// </summary>
+/// <param name="operationStatus">Completed, In progress or Error</param>
+/// <param name="message">additional message</param>
+private void SCTransactionListener(ElrondUnityTools.OperationStatus operationStatus, string message)
+{
+      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      {
+            if (message == "pending")
+            {
+                  ElrondUnityTools.Manager.CheckTransactionStatus(txHash, SCTransactionListener, 1);
+            }
+            else
+            {
+                  if (message == "success")
+                  {
+                        //do something 
+                  }
+            }
+      }
+}
+```
+
+After CallSCMethod is called, the Maiar app will receive a notification to sign the transaction. If the user decides to approve the transaction, the signature will be automatically applied, and the transaction will be sent automatically to Elrond Blockchain for processing. In this case, an operationStatus of Complete will be received. If the user declines to sign or an error occurs, an operationStatus of Error will be received.
+
+With these two methods you will be able to interact with any SC from the Elrond Blockchain, you just need to input the parameters accordingly.  
+  
+This conlcudes the blockchain interaction section.  
 
 Check: [All API Methods](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/wiki/All-API-Methods) 
