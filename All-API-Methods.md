@@ -66,12 +66,12 @@ Send an EGLD transaction for signing to the Maiar wallet. After the signing, the
 /// <param name="amount">Amount of EGLD to send(in decimals)</param>
 /// <param name="data">An optional custom message</param>
 /// <param name="TransactionStatus">Callback to track the status of the transaction. At complete, the message will be the transaction hash</param>
-public static void SendTransaction(string destinationAddress, string amount, string data, UnityAction<OperationStatus, string> TransactionStatus)
+public static void SendEGLDTransaction(string destinationAddress, string amount, string data, UnityAction<OperationStatus, string> TransactionStatus)
 ```
 Usage example:
 ```C#
 //Method call
-ElrondUnityTools.Manager.SendTransaction("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf", "0.001", "You see this?", SigningStatusListener);
+ElrondUnityTools.Manager.SendEGLDTransaction("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf", "0.001", "You see this?", SigningStatusListener);
 
 /// <summary>
 /// Track the status of the signing transaction
@@ -253,9 +253,10 @@ A Smart Contract method call will execute a code inside the Smart Contract. The 
 /// </summary>
 /// <param name="scAddress">The address of the smart contract</param>
 /// <param name="methodName">The method to call</param>
+/// <param name="gas">The gas required to execute the called SC method</param>
 /// <param name="CallStatus">Callback to get the result of the call</param>
 /// <param name="args">The list of arguments, can be numeric or string</param>
-public static void CallSCMethod(string scAddress, string methodName, UnityAction<OperationStatus, string> CallStatus, params object[] args)
+public static void CallSCMethod(string scAddress, string methodName, long gas, UnityAction<OperationStatus, string> CallStatus, params object[] args)
 {
       ConnectionManager.Instance.CallSCMethod(scAddress, methodName, CallStatus, args);
 }
@@ -263,7 +264,7 @@ public static void CallSCMethod(string scAddress, string methodName, UnityAction
 Usage example:
 ```C#
 //Method call
-ElrondUnityTools.Manager.CallSCMethod("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "add", CallStatus, 10);
+ElrondUnityTools.Manager.CallSCMethod("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "add", 1500000, CallStatus, 10);
 
 /// <summary>
 /// Listener for the call response
