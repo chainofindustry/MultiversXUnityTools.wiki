@@ -10,7 +10,7 @@ To send a transaction this API method will be used
 /// <param name="amount">Amount of EGLD to send(in decimals)</param>
 /// <param name="data">An optional custom message</param>
 /// <param name="TransactionStatus">Callback to track the status of the transaction. At complete, the message will be the transaction hash</param>
-public static void SendTransaction(string destinationAddress, string amount, string data, UnityAction<OperationStatus, string> TransactionStatus)
+public static void SendEGLDTransaction(string destinationAddress, string amount, string data, UnityAction<OperationStatus, string> TransactionStatus)
 ```
 To be more clear here is a usage example:
 ```C#
@@ -21,7 +21,7 @@ private double egld = 0.001; //amount of EGLD to send
 //method connected to a button
 public void SendTransaction()
 {
-    ElrondUnityTools.Manager.SendTransaction(defaultAddress, egld.ToString(), defaultMessage, SigningStatusListener);
+    ElrondUnityTools.Manager.SendEGLDTransaction(defaultAddress, egld.ToString(), defaultMessage, SigningStatusListener);
 }
 
 /// <summary>
