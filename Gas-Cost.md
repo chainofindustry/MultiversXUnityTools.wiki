@@ -11,11 +11,10 @@ Here is the official cost for Smart Contract operation:
 
 To provide the correct gas amount, you can compute the gas cost for each operation from the smart contract which is very hard to do properly.  
 
-As Martin proposed on Elrond Developers Telegram group, the best way to determine the cost of a method call is to run your smart contract on Testnet, call  the method and see how much gas is required. Then add that gas amount and a litthe extra as your gas limit.
+As Martin proposed on Elrond Developers Telegram group, the best way to determine the cost of a method call is to run your smart contract on Testnet, call  the method and see how much gas is required. Then add that gas amount and a litthe extra as your gas limit.  
+![Determine Gas](https://gleygames.com/blockchain/GasCost.png)
 
  
-
-
 After processing the transaction, the Network will send a value called **gas refund** back to the sender of the transaction, computed with respect to the unconsumed (component of the) gas, if applicable (if the paid fee is higher than the necessary fee). 
 
 The value of gas limit, does not need to be 100% accurate, it can be a little greater than the gas required for execution.
