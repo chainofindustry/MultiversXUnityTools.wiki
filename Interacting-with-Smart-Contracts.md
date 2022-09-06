@@ -104,18 +104,17 @@ A Smart Contract method call will execute a code inside the Smart Contract. The 
 /// </summary>
 /// <param name="scAddress">The address of the smart contract</param>
 /// <param name="methodName">The method to call</param>
+/// <param name="gas">The gas required to execute the called SC method</param>
 /// <param name="CallStatus">Callback to get the result of the call</param>
 /// <param name="args">The list of arguments, can be numeric or string</param>
-public static void CallSCMethod(string scAddress, string methodName, UnityAction<OperationStatus, string> CallStatus, params object[] args)
-{
-      ConnectionManager.Instance.CallSCMethod(scAddress, methodName, CallStatus, args);
-}
+public static void CallSCMethod(string scAddress, string methodName, long gas, UnityAction<OperationStatus, string> CallStatus, params object[] args)
+
 ```
 A smart contract call works exactly like a simple transaction that, on success, results in contract execution.  
-For more details, here is a full example of calling the 'add' method from the example contract, adding 10 to the final sum:
+For more details, here is a full example of calling the 'add' method from the example contract, adding 10 to the final sum. Around 1500000 gas units are needed to execute that method.
 ```C#
 //Method call
-ElrondUnityTools.Manager.CallSCMethod("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "add", CallStatus, 10);
+ElrondUnityTools.Manager.CallSCMethod("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "add", 1500000, CallStatus, 10);
 
 /// <summary>
 /// Listener for the call response
