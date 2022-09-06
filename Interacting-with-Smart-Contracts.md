@@ -111,7 +111,7 @@ public static void CallSCMethod(string scAddress, string methodName, long gas, U
 
 ```
 A smart contract call works exactly like a simple transaction that, on success, results in contract execution.  
-For more details, here is a full example of calling the 'add' method from the example contract, adding 10 to the final sum. Around 1500000 gas units are needed to execute that method.
+For more details, here is a full example of calling the 'add' method from the example contract, adding 10 to the final sum. Around 1500000 gas units are needed to execute that method. See [Gas Cost page](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/wiki/Gas-Cost) for more details on what gas is and how to determine the required value.
 ```C#
 //Method call
 ElrondUnityTools.Manager.CallSCMethod("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "add", 1500000, CallStatus, 10);
