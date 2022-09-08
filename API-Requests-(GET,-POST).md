@@ -1,4 +1,5 @@
-
+[https://api.elrond.com/](https://api.elrond.com/)  
+[https://gateway-docs.elrond.com/](https://gateway-docs.elrond.com/)
 
 ```C#
  string url = "https://devnet-api.elrond.com/accounts/erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf";
