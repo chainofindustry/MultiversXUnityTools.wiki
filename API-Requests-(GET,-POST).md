@@ -10,7 +10,13 @@ The official APIs and docs can be found here:
  
 
 ### Make a GET request
-Get requests are used to receive information from the blockchain. Here is a simple example used to get the info about an erd address.
+Get requests are used to receive information from the blockchain. 
+```C#
+/// <param name="url">Get API url</param>
+/// <param name="CompleteMethod">Complete listener (operation status, error message, return data)</param>
+public static void GetRequest(string url, UnityAction<OperationStatus, string, string> CompleteMethod)
+```
+Here is a simple example used to get the info about an erd address.
 ```C#
 //construct the url for the Get request
 string url = "https://devnet-api.elrond.com/accounts/erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf";
@@ -39,7 +45,13 @@ In this case it looks like this:
 Json string can be deserialized as a class and data can be used as needed.
 
 ### Make a POST request
-Post requests are used to send information to the blockchain and receive a response.  
+Post requests are used to send information to the blockchain and receive a response. 
+```C#
+/// <param name="url">Post url</param>
+/// <param name="jsonData">json data to send</param>
+/// <param name="CompleteMethod">Complete listener (operation status, error message, return data)</param>
+public static void PostRequest(string url, string jsonData, UnityAction<OperationStatus, string, string> CompleteMethod)
+``` 
 Here is a simple example on how to get the gas cost for a transaction before submitting it to the blockchain:
 
 ```C#
