@@ -93,4 +93,4 @@ The result will always be a json file. In this case it looks like this:
 {"data":{"txGasUnits":69500,"returnMessage":"","smartContractResults":null},"error":"","code":"successful"}
 ```
 
-Using this Get and Post methods, complex blockchain scenarios can be created. Get and Post can be used not with just the oficial APIs but with custom APIs that might be created by 3rd party developers.
+Using these Get and Post methods, complex blockchain scenarios can be created. Get and Post can be used not with just the oficial APIs but with custom APIs that might be created by 3rd party developers.
