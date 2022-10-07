@@ -47,13 +47,13 @@ If an opaque response serves your needs, set the request's mode to 'no-cors' to 
 This occurs when redirects are involved.
 
 
-To fix it, inside the **.htaccess** file on the server that has the API which returns the images add this:
+To fix it, inside the **.htaccess** file on the server that has the API which returns the images, add this:
 ```
 Header set Access-Control-Allow-Origin "*"
 ```
 
-If that is not an option the images need to be downloaded by a server and your app needs to download the images from that server.  
-Here is a simple .php script that gets an image from an url. Put this on your server and it will work, but a more proffesional and efficiant method is needed for a production app that needs to download a lot of big data.
+If that is not an, option the images need to be downloaded by a server, and your app needs to download the images from that server.  
+Here is a simple .php script that gets an image from an URL. Put this on your server, and it works, but a more professional and efficient method is needed for a production app that needs to download a lot of big data.
 ```php
 <?php
 
@@ -64,7 +64,7 @@ echo $image;
 
 Our tools automatically provide a way to route all image calls through your own server to avoid CORS errors.  
 If CORSFixUrl const from [Constants.cs](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/blob/main/Assets/ElrondUnityTools/Scripts/Constants.cs) is not null, all image calls will be automatically routed through that server.
-In this example getImage.php contains the code above and it is hosted on a webserver
+In this example, getImage.php contains the code above, and it is hosted on a webserver.
 
 ```C#
 //if routing is needed
