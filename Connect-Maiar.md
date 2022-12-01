@@ -62,7 +62,7 @@ For the QR code to be displayed, an empty Image component needs to be created, a
 
 Call the Connect method as shown bellow.
 ```C#
-//qrImage is a reference of the image component created at 3
+//qrImage is a reference of the image component created at 4
 MultiversXUnityTools.Manager.Connect(OnConnected, OnDisconnected, qrImage);
 
 /// <summary>
