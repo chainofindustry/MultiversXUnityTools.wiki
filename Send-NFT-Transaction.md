@@ -41,7 +41,7 @@ private void LoadNFTComplete(MultiversXUnityTools.OperationStatus operationStatu
 }
 ```
 
-All NFT properties are available inside [NFTMetadata.cs](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/blob/main/Assets/ElrondUnityTools/Scripts/Json/NFTMetadata.cs)
+All NFT properties are available inside [NFTMetadata.cs](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/blob/main/Assets/GleyPlugins/MultiversXUnityTools/Scripts/Json/NFTMetadata.cs)
 
 
 Here is a simple example of how to download and display the NFT thumbnail
