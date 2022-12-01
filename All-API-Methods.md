@@ -317,8 +317,31 @@ private void TransactionProcessed(OperationStatus operationStatus, string messag
 ```
 
 ***
+### Get Endpoint URL
 
+Get the corresponding url based on selected API  
 
+```C#
+/// <summary>
+/// Returns the URL associated with Endpoint
+/// </summary>
+/// <param name="endpoint">endpoint defined inside settings window</param>
+/// <returns></returns>
+public static string GetEndpointUrl(EndpointNames endpoint)
+```
+
+Usage example:  
+For an endpoint defined in settings window like this:  
+
+![Endpoint](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/blob/main/Images/Endpoint.JPG)  
+
+This is the call:
+```C#
+string url = Manager.GetEndpointUrl(EndpointNames.GetAccounts).Replace("{address}", "erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf");
+```
+url will be: https://devnet-api.elrond.com/accounts/erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf
+
+***
 
 ### Make a GET request
 
