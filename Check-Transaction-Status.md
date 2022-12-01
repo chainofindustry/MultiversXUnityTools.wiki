@@ -9,23 +9,23 @@ To check the status of a transaction this API method will be used:
 /// Check the status of a specific transaction 
 /// </summary>
 /// <param name="txHash">The hash of the transaction obtained after signing</param>
-/// <param name="TransactionStatus">Callback to track the result</param>
+/// <param name="transactionProcessed">Callback to track the result</param>
 /// <param name="delay">Time to wait before querying the tx status. A tx takes some time to process so some delays are good to limit the usage of APIs</param>
-public static void CheckTransactionStatus(string txHash, UnityAction<OperationStatus, string> TransactionStatus, float delay)
+public static void CheckTransactionStatus(string txHash, UnityAction<OperationStatus, string> transactionProcessed, float delay)
 ```
 
 A usage example: 
 ```C#
 //after a transaction is successfully signed, this callback is triggered[see Send EGLD Transaction example]
-private void SigningStatusListener(ElrondUnityTools.OperationStatus operationStatus, string message)
+private void SigningStatusListener(MultiversXUnityTools.OperationStatus operationStatus, string message)
 {
     if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
     {
         txHash = message;
         //txHash - transaction hash
         //BlockchainTransactionListener - callback
-        //6 - time to wait before checking the transaction status(6s is the Elrond block time, it takes at least a block to process a transaction) 
-        ElrondUnityTools.Manager.CheckTransactionStatus(txHash, BlockchainTransactionListener, 6);
+        //6 - time to wait before checking the transaction status(6s is the MultiversX block time, it takes at least a block to process a transaction) 
+        MultiversXUnityTools.Manager.CheckTransactionStatus(txHash, TransactionProcessed, 6);
     }
 }
 
@@ -34,24 +34,17 @@ private void SigningStatusListener(ElrondUnityTools.OperationStatus operationSta
 /// </summary>
 /// <param name="operationStatus">Completed, In progress or Error</param>
 /// <param name="message">additional message</param>
-private void BlockchainTransactionListener(ElrondUnityTools.OperationStatus operationStatus, string message)
+private void TransactionProcessed(ElrondUnityTools.OperationStatus operationStatus, string message)
 {
-    if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
-    {
-        if (message == "pending")
-        {
-            //transaction not yet processed, query it again
-            ElrondUnityTools.Manager.CheckTransactionStatus(txHash, BlockchainTransactionListener, 1);
-        }
-        else
-        {
-            if (message == "success")
-            {
-                //transaction successfully processed, update user wallet
-                RefreshAccount(connectedAccount);
-            }
-        }
-    }
+     if (operationStatus == OperationStatus.Complete)
+     {
+           //after a transaction is processed, refresh account balance
+           Manager.RefreshAccount(RefreshDone);
+     }
+     else
+     {
+          //process failed transactions
+     }
 }
 
 ```
