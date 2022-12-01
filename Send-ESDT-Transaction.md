@@ -5,12 +5,12 @@ This section shows you how to send an ESDT token transaction to the Maiar app fo
 
 ### ESDT Token setup
 To be able to send an ESDT token, first, a token needs to be defined like below:  
-Create a static variable of type ESDTToken and pass your token parameters inside the constructor.
+Create a static variable of type Token and pass your token parameters inside the constructor.
 ```C#
 public class SupportedESDTTokens
 {
-      public static ESDTToken USDC = new ESDTToken("USDC", "USDC-8d4068", 6);
-      public static ESDTToken WEB = new ESDTToken("WEB", "WEB-5d08be", 18);
+      public static Token USDC = new Token("USDC", "USDC-8d4068", 6);
+      public static Token WEB = new Token("WEB", "WEB-5d08be", 18);
 }
 ```
 The constructor parameters are the following:
@@ -19,14 +19,9 @@ The constructor parameters are the following:
 /// ESDT Constructor
 /// </summary>
 /// <param name="name">Name of ESDT toke, used only for display purpose</param>
-/// <param name="identifier">The identifier as used on blockchain(Name+numeric value)</param>
-/// <param name="decimals">number of decimals</param>
-public ESDTToken(string name, string identifier, int decimals)
-{
-      this.name = name;
-      this.identifier = identifier;
-      this.decimals = decimals;
-}
+/// <param name="ticker">The identifier as used on blockchain(Name+numeric value)</param>
+/// <param name="decimalPrecision">number of decimals</param>
+public ESDTToken(string name, string ticker, int decimalPrecision)
 ``` 
 
 The parameters can be found inside Elrond Explorer:
@@ -41,7 +36,7 @@ To send an ESDT transaction, this API method is used:
 /// <param name="token">Token to send</param>
 /// <param name="amount">Amount of token to send(in decimals)</param>
 /// <param name="TransactionStatus">Callback to track the status of the transaction. At complete, the message will be the transaction hash</param>
-public static void SendESDTTransaction(string destinationAddress, ESDTToken token, string amount, UnityAction<OperationStatus, string> TransactionStatus)
+public static void SendESDTTransaction(string destinationAddress, Token token, string amount, UnityAction<OperationStatus, string> TransactionStatus)
 ```
 
 To be more clear, here is a usage example:  
@@ -52,7 +47,7 @@ private double USDCValue = 0.001;
 //method connected to a button
 public void SendTransaction()
 {
-      ElrondUnityTools.Manager.SendESDTTransaction(defaultAddress, ElrondUnityTools.SupportedESDTTokens.USDC, USDCValue.ToString(), SigningStatusListener);
+      MultiversXUnityTools.Manager.SendESDTTransaction(defaultAddress, MultiversXUnityTools.SupportedESDTTokens.USDC, USDCValue.ToString(), SigningStatusListener);
 }
 
 /// <summary>
@@ -60,23 +55,23 @@ public void SendTransaction()
 /// </summary>
 /// <param name="operationStatus"></param>
 /// <param name="message">if the operation status is complete, the message is the txHash</param>
-private void SigningStatusListener(ElrondUnityTools.OperationStatus operationStatus, string message)
+private void SigningStatusListener(MultiversXUnityTools.OperationStatus operationStatus, string message)
 {
-    if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+    if (operationStatus == MultiversXUnityTools.OperationStatus.Complete)
     {
         // store the transaction hash for later use
         txHash = message;
         //check the status of the transaction. More details in Check Transaction Status section
-        ElrondUnityTools.Manager.CheckTransactionStatus(txHash, BlockchainTransactionListener, 6);
+        MultiversXUnityTools.Manager.CheckTransactionStatus(txHash, BlockchainTransactionListener, 6);
     }
-    if (operationStatus == ElrondUnityTools.OperationStatus.Error)
+    if (operationStatus == MultiversXUnityTools.OperationStatus.Error)
     {
         //do something
     }
 }
 
 ```
-After SendTransaction is called, the Maiar app receives a notification to sign the transaction. If the user approvees the transaction, the signature will be automatically applied, and the transaction will be sent to Elrond Blockchain for processing. In this case, an **operationStatus** of **Complete** will be received.
+After SendTransaction is called, the Maiar app receives a notification to sign the transaction. If the user approvees the transaction, the signature will be automatically applied, and the transaction will be sent to MultiversX Blockchain for processing. In this case, an **operationStatus** of **Complete** will be received.
 If the user declines to sign or an error occurs, an **operationStatus** of **Error** will be received.
 
 This concludes the send ESDT transaction Unity tutorial.
