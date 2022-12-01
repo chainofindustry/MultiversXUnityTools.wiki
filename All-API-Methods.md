@@ -16,9 +16,9 @@ public static void Connect(UnityAction<AccountDto> OnWalletConnected, UnityActio
 Usage example:
 ```C# 
 //method call
-ElrondUnityTools.Manager.Connect(OnConnected, OnDisconnected, qrImage);
+MultiversXUnityTools.Manager.Connect(OnConnected, OnDisconnected, qrImage);
 
-private void OnConnected(AccountDto connectedAccount)
+private void OnConnected(Account connectedAccount)
 {
     //do actions with the connected wallet
 }
@@ -39,7 +39,7 @@ public static bool IsWalletConnected()
 Usage example:
 ```C# 
 //method call
-if (ElrondUnityTools.Manager.IsWalletConnected() == true)
+if (MultiversXUnityTools.Manager.IsWalletConnected() == true)
 {
     //do something if connection is active
 }
@@ -55,7 +55,7 @@ public static void DeepLinkLogin()
 ```
 Usage example:
 ```C# 
-ElrondUnityTools.Manager.DeepLinkLogin();
+MultiversXUnityTools.Manager.DeepLinkLogin();
 ```
 
 ***
@@ -71,16 +71,16 @@ public static void SendEGLDTransaction(string destinationAddress, string amount,
 Usage example:
 ```C#
 //Method call
-ElrondUnityTools.Manager.SendEGLDTransaction("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf", "0.001", "You see this?", SigningStatusListener);
+MultiversXUnityTools.Manager.SendEGLDTransaction("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf", "0.001", "You see this?", SigningStatusListener);
 
 /// <summary>
 /// Track the status of the signing transaction
 /// </summary>
 /// <param name="operationStatus"></param>
 /// <param name="message">if the operation status is complete, the message is the txHash</param>
-private void SigningStatusListener(ElrondUnityTools.OperationStatus operationStatus, string message)
+private void SigningStatusListener(MultiversXUnityTools.OperationStatus operationStatus, string message)
 {
-    if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+    if (operationStatus == MultiversXUnityTools.OperationStatus.Complete)
     {
         //save transaction hash
         //txHash = message;
@@ -97,21 +97,21 @@ Send an ESDT transaction for signing to the Maiar wallet. After the signing the 
 /// <param name="token">Token to send</param>
 /// <param name="amount">Amount of token to send(in decimals)</param>
 /// <param name="TransactionStatus">Callback to track the status of the transaction. At complete, the message will be the transaction hash</param>
-public static void SendESDTTransaction(string destinationAddress, ESDTToken token, string amount, UnityAction<OperationStatus, string> TransactionStatus)
+public static void SendESDTTransaction(string destinationAddress, Token token, string amount, UnityAction<OperationStatus, string> TransactionStatus)
 ```
 Usage example:
 ```C#
 //Method call
-ElrondUnityTools.Manager.SendESDTTransaction("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf",ElrondUnityTools.SupportedESDTTokens.USDC, "0.1", SigningStatusListener);
+MultiversXUnityTools.Manager.SendESDTTransaction("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf",MultiversXUnityTools.SupportedESDTTokens.USDC, "0.1", SigningStatusListener);
 
 /// <summary>
 /// Track the status of the signing transaction
 /// </summary>
 /// <param name="operationStatus"></param>
 /// <param name="message">if the operation status is complete, the message is the txHash</param>
-private void SigningStatusListener(ElrondUnityTools.OperationStatus operationStatus, string message)
+private void SigningStatusListener(MultiversXUnityTools.OperationStatus operationStatus, string message)
 {
-    if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+    if (operationStatus == MultiversXUnityTools.OperationStatus.Complete)
     {
         //save transaction hash
         //txHash = message;
@@ -131,7 +131,7 @@ public static void LoadWalletNFTs(UnityAction<OperationStatus, string, NFTMetada
 Usage example:
 ```C#
 //Method call
-ElrondUnityTools.Manager.LoadWalletNFTs(LoadNFTComplete);
+MultiversXUnityTools.Manager.LoadWalletNFTs(LoadNFTComplete);
 
 /// <summary>
 /// Listener triggered when NFT metadata is loaded
@@ -139,9 +139,9 @@ ElrondUnityTools.Manager.LoadWalletNFTs(LoadNFTComplete);
 /// <param name="operationStatus">Completed, In progress or Error</param>
 /// <param name="message">additional message</param>
 /// <param name="allNfts">All metadata properties serialized as NFTMetadata type</param>
-private void LoadNFTComplete(ElrondUnityTools.OperationStatus operationStatus, string message, ElrondUnityTools.NFTMetadata[] allNfts)
+private void LoadNFTComplete(MultiversXUnityTools.OperationStatus operationStatus, string message, MultiversXUnityTools.NFTMetadata[] allNfts)
 {
-      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      if (operationStatus == MultiversXUnityTools.OperationStatus.Complete)
       {
             //after all metadata is loaded display the NFTs
             for (int i = 0; i < allNfts.Length; i++)
@@ -166,21 +166,21 @@ Send an NFT to the destination address. After the signing, the transaction is au
 /// <param name="nftNonce">nonce of the NFT, you can get it from metadata</param>
 /// <param name="quantity">number of units to send</param>
 /// <param name="TransactionStatus">Callback to check the transaction status</param>
-public static void SendNFT(string destinationAddress, string collectionIdentifier, int nftNonce, int quantity, UnityAction<OperationStatus, string> TransactionStatus)
+public static void SendNFT(string destinationAddress, string collectionIdentifier, ulong nftNonce, int quantity, UnityAction<OperationStatus, string> TransactionStatus)
 ```
 Usage example:
 ```C#
 //Method call
-ElrondUnityTools.Manager.SendNFT("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf", "ADT-8daf0d", 3560, 1, CompleteListener);
+MultiversXUnityTools.Manager.SendNFT("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf", "ADT-8daf0d", 3560, 1, CompleteListener);
 
 /// <summary>
 /// Track the status of the send NFT transaction
 /// </summary>
 /// <param name="operationStatus">Completed, In progress or Error</param>
 /// <param name="message">if the operation status is complete, the message is the txHash</param>
-private void CompleteListener(ElrondUnityTools.OperationStatus operationStatus, string message)
+private void CompleteListener(MultiversXUnityTools.OperationStatus operationStatus, string message)
 {
-      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      if (operationStatus == MultiversXUnityTools.OperationStatus.Complete)
       {
            //save transaction hash
            //txHash = message;
@@ -194,17 +194,23 @@ private void CompleteListener(ElrondUnityTools.OperationStatus operationStatus, 
 ### Query a Smart Contract
 To get any information about SC, a query needs to be performed.
 ```C#
+/// <summary>
+/// Make a smart contract query
+/// </summary>
+/// <typeparam name="T">Query response type</typeparam>
 /// <param name="scAddress">The address of the smart contract</param>
 /// <param name="methodName">The method to call</param>
-/// <param name="args">The list of arguments</param>
 /// <param name="QueryComplete">Callback to get the result of the query after finished</param>
-public static void MakeSCQuery(string scAddress, string methodName, string[] args, UnityAction<OperationStatus, string, SCData> QueryComplete)
+/// <param name="outputType">Type of expected result</param>
+/// <param name="args">The list of arguments</param>        
+public static void MakeSCQuery<T>(string scAddress, string methodName, UnityAction<OperationStatus, string, T> QueryComplete, TypeValue outputType, params IBinaryType[] args) where T : IBinaryType
+
 ```
 Usage example:
 ```C#
 //Method call. This will call the getSum method from the above SC
 //If the method you are calling has no parameters, send null as a param 
-ElrondUnityTools.Manager.MakeSCQuery("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "getSum", null, QueryComplete);
+MultiversXUnityTools.Manager.MakeSCQuery<NumericValue>("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "getSum", QueryComplete, TypeValue.BigUintTypeValue);
 
 /// <summary>
 /// Triggered when Smart contract query is complete
@@ -212,27 +218,15 @@ ElrondUnityTools.Manager.MakeSCQuery("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nq
 /// <param name="operationStatus">Completed, In progress or Error</param>
 /// <param name="message">additional message</param>
 /// <param name="data">deserialized returned data</param>
-private void QueryComplete(ElrondUnityTools.OperationStatus operationStatus, string message, ElrondUnityTools.SCData data)
+private void QueryComplete(OperationStatus operationStatus, string message, NumericValue data)
 {
-      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      if (operationStatus == OperationStatus.Complete)
       {
-            //the returned data is an array(I do not know at this point how to create a SC that returns an Array of data instead of a single element)
-            string encodedText = data.returnData[0];
-
-            //convert the received data to bytes
-            byte[] bytes = Convert.FromBase64String(encodedText);
-
-            //convert the bytes array so hex
-            string hexString = Erdcsharp.Domain.Helper.Converter.ToHexString(bytes);
-
-            //convert the hex string to your data type(int, float, string, etc) 
-            //in this case the return data is an int
-            int result = Convert.ToInt64(hexString, 16);
-            Debug.Log(result);
+            scResultText.text = "Current sum: " + data;
       }
       else
       {
-            Debug.LogError(message);
+            scResultText.text = message;
       }
 }
 ```
@@ -242,60 +236,48 @@ private void QueryComplete(ElrondUnityTools.OperationStatus operationStatus, str
 ### Call a Smart Contract Method
 A Smart Contract method call will execute a code inside the Smart Contract. The data payload of the transaction delivers these calls to the blockchain so it needs to be signed by the user.
 ```C#
+/// <summary>
+/// Call a smart contract method
+/// </summary>
 /// <param name="scAddress">The address of the smart contract</param>
 /// <param name="methodName">The method to call</param>
 /// <param name="gas">The gas required to execute the called SC method</param>
 /// <param name="CallStatus">Callback to get the result of the call</param>
-/// <param name="args">The list of arguments, can be numeric or string</param>
-public static void CallSCMethod(string scAddress, string methodName, long gas, UnityAction<OperationStatus, string> CallStatus, params object[] args)
+/// <param name="args">The list of arguments. Can be:</param>
+/// Address
+/// BooleanValue
+/// BytesValue
+/// EnumValue
+/// MultiValue
+/// NumericValue
+/// OptionValue
+/// StructValue
+/// TokenIdentifierValue
+public static void CallSCMethod(string scAddress, string methodName, long gas, UnityAction<OperationStatus, string> CallStatus, params IBinaryType[] args)
+
 ```
 Usage example:
 ```C#
 //Method call
-ElrondUnityTools.Manager.CallSCMethod("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "add", 1500000, CallStatus, 10);
+MultiversXUnityTools.Manager.CallSCMethod("erd1qqqqqqqqqqqqqpgqmm2m825y2t9nya0yqeg3nqlh2q50e7pd0eqq98uw2e", "add", 1500000, CallStatus, NumericValue.BigIntValue(10));
 
 /// <summary>
 /// Listener for the call response
 /// </summary>
 /// <param name="operationStatus">Completed, In progress or Error</param>
 /// <param name="message">additional message</param>
-private void CallStatus(ElrondUnityTools.OperationStatus operationStatus, string message)
+private void CallStatus(OperationStatus operationStatus, string message)
 {
-      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      if (operationStatus == OperationStatus.Complete)
       {
-            //on operation status Complete the message is the transaction hash
             txHash = message;
-            Debug.Log("Tx Hash: " + txHash);
-            //check the CheckTransactionStatus page for more info
-            ElrondUnityTools.Manager.CheckTransactionStatus(txHash, SCTransactionListener, 1);
+            scResultText.text = $"Pending TX: {txHash}";
+            Manager.CheckTransactionStatus(txHash, SCTransactionListener, 1);
       }
-      if (operationStatus == ElrondUnityTools.OperationStatus.Error)
+      if (operationStatus == OperationStatus.Error)
       {
             //do something
-      }
-}
-
-
-/// <summary>
-/// Listener for the SC transaction status 
-/// </summary>
-/// <param name="operationStatus">Completed, In progress or Error</param>
-/// <param name="message">additional message</param>
-private void SCTransactionListener(ElrondUnityTools.OperationStatus operationStatus, string message)
-{
-      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
-      {
-            if (message == "pending")
-            {
-                  ElrondUnityTools.Manager.CheckTransactionStatus(txHash, SCTransactionListener, 1);
-            }
-            else
-            {
-                  if (message == "success")
-                  {
-                        //do something 
-                  }
-            }
+            scResultText.text = operationStatus + " " + message;
       }
 }
 ```
@@ -313,25 +295,24 @@ public static void CheckTransactionStatus(string txHash, UnityAction<OperationSt
 Usage example:
 ```C#
 //Method call
-ElrondUnityTools.Manager.CheckTransactionStatus(txHash, BlockchainTransactionListener, 1);
+MultiversXUnityTools.Manager.CheckTransactionStatus(txHash, TransactionProcessed, 1);
 
-private void BlockchainTransactionListener(ElrondUnityTools.OperationStatus operationStatus, string message)
+/// <summary>
+/// Listener for the transaction status response
+/// </summary>
+/// <param name="operationStatus">Completed, In progress or Error</param>
+/// <param name="message">additional message</param>
+private void TransactionProcessed(OperationStatus operationStatus, string message)
 {
-    if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
-    {
-        if (message == "pending")
-        {
-            //check again later
-            ElrondUnityTools.Manager.CheckTransactionStatus(txHash, BlockchainTransactionListener, 1);
-        }
-        else
-        {
-            if (message == "success")
-            {
-                //refresh account
-            }
-         }
-    }
+      if (operationStatus == OperationStatus.Complete)
+      {
+            //after a transaction is processed, refresh account balance
+            Manager.RefreshAccount(RefreshDone);
+      }
+      else
+      {
+           //do something if failed
+      }
 }
 ```
 
@@ -340,11 +321,15 @@ private void BlockchainTransactionListener(ElrondUnityTools.OperationStatus oper
 
 
 ### Make a GET request
-Get requests are used to receive information from the blockchain. 
-```C#
+
+```C#        
+/// <summary>
+/// Generic API Get request
+/// </summary>
+/// <typeparam name="T">Return type</typeparam>
 /// <param name="url">Get API url</param>
-/// <param name="CompleteMethod">Complete listener (operation status, error message, return data)</param>
-public static void GetRequest(string url, UnityAction<OperationStatus, string, string> CompleteMethod)
+/// <param name="CompleteMethod">Complete listener (operation status, error message, return data</param>
+public static void GetRequest<T>(string url, UnityAction<OperationStatus, string, T> CompleteMethod)
 ```
 
 Here is a simple example used to get the info about an erd address.
@@ -353,35 +338,33 @@ Here is a simple example used to get the info about an erd address.
 string url = "https://devnet-api.elrond.com/accounts/erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf";
 
 //make the Get request
-ElrondUnityTools.Manager.GetRequest(url, CompleteMethod);
+Manager.GetRequest<AccountDto>(url, CompleteMethodGet);
 
 //receive the result inside Complete Method
-private void CompleteMethod(ElrondUnityTools.OperationStatus operationStatus, string message, string resultJson)
+private void CompleteMethodGet(OperationStatus operationStatus, string message, AccountDto result)
 {
-      if(operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      if (operationStatus == OperationStatus.Complete)
       {
-            Debug.Log(resultJson);
+            Debug.Log(result.Address);
       }
       else
       {
-            Debug.LogError(message + " " + resultJson);
+            Debug.LogError(message + " " + result);
       }
 }
-```
-The result will always be a json file. 
-In this case it looks like this:
-```C#
-{"address":"erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf","balance":"213000000000000000","nonce":0,"shard":1,"rootHash":"Z/OOLNyL3UhuI+zK98Mq2cW4ypMy0OSHCYuUe0J4fSI=","txCount":80,"scrCount":0,"developerReward":"0"}
 ```
 
 ***
 ### Make a POST request
 Post requests are used to send information to the blockchain and receive a response.  
 ```C#
+/// <summary>
+/// Make a POST request to MultiversX APIs
+/// </summary>
 /// <param name="url">Post url</param>
 /// <param name="jsonData">json data to send</param>
 /// <param name="CompleteMethod">Complete listener (operation status, error message, return data)</param>
-public static void PostRequest(string url, string jsonData, UnityAction<OperationStatus, string, string> CompleteMethod)
+public static void PostRequest<T>(string url, string jsonData, UnityAction<OperationStatus, string, T> CompleteMethod)
 ```
 Here is a simple example on how to get the gas cost for a transaction before submitting it to the blockchain:
 
@@ -403,27 +386,21 @@ string json = "{" +
               "}";
 
 //Make the Post request 
-ElrondUnityTools.Manager.PostRequest(url, json, CompleteMethod);
+MultiversXUnityTools.Manager.PostRequest(url, json, CompleteMethod);
 
 //receive the result inside Complete Method
-private void CompleteMethod(ElrondUnityTools.OperationStatus operationStatus, string message, string resultJson)
+private void CompleteMethod(OperationStatus operationStatus, string message, TransactionCostDataDto result)
 {
-      if(operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      if (operationStatus == OperationStatus.Complete)
       {
-            Debug.Log(resultJson);
+            Debug.Log(result.TxGasUnits);
       }
       else
       {
-            Debug.LogError(message + " " + resultJson);
+            Debug.LogError(message + " " + result.ReturnMessage);
       }
 }
 ```
-
-The result will always be a json file. In this case it looks like this:
-```C#
-{"data":{"txGasUnits":69500,"returnMessage":"","smartContractResults":null},"error":"","code":"successful"}
-```
-
 ***
 ### Disconnect
 Close the connection with the wallet
@@ -432,5 +409,5 @@ public static void Disconnect()
 ```
 Usage example:
 ```C# 
-ElrondUnityTools.Manager.Disconnect();
+MultiversXUnityTools.Manager.Disconnect();
 ```
