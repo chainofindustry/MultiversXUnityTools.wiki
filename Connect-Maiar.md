@@ -38,8 +38,9 @@ For each API any number of endpoints can be added. The ones from the image are r
 
 From all Endpoint Names an enum will be created to be easily accessible inside the scripts like this:
 ```C#
-selectedAPI.GetEndpoint(EndpointNames.GetNetworkConfig);
+Manager.GetEndpointUrl(EndpointNames.YourEndpointName);
 ```
+This is useful to not change your code when APIs change.
 For more detailed examples check the demo scene.
 
 New API can be created using the Settings Window:   
