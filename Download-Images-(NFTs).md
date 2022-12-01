@@ -63,7 +63,7 @@ echo $image;
 ```
 
 Our tools automatically provide a way to route all image calls through your own server to avoid CORS errors.  
-If CORSFixUrl const from [Constants.cs](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/blob/main/Assets/MultiversXUnityTools/Scripts/Constants.cs) is not null, all image calls will be automatically routed through that server.
+If CORSFixUrl const from [Constants.cs](https://github.com/chainofindustry/ElrondUnityDevelopmentTools/blob/main/Assets/GleyPlugins/MultiversXUnityTools/Scripts/Constants.cs) is not null, all image calls will be automatically routed through that server.
 In this example, getImage.php contains the code above, and it is hosted on a webserver.
 
 ```C#
