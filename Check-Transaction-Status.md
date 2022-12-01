@@ -19,7 +19,7 @@ A usage example:
 //after a transaction is successfully signed, this callback is triggered[see Send EGLD Transaction example]
 private void SigningStatusListener(MultiversXUnityTools.OperationStatus operationStatus, string message)
 {
-    if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+    if (operationStatus == MultiversXUnityTools.OperationStatus.Complete)
     {
         txHash = message;
         //txHash - transaction hash
@@ -34,12 +34,12 @@ private void SigningStatusListener(MultiversXUnityTools.OperationStatus operatio
 /// </summary>
 /// <param name="operationStatus">Completed, In progress or Error</param>
 /// <param name="message">additional message</param>
-private void TransactionProcessed(ElrondUnityTools.OperationStatus operationStatus, string message)
+private void TransactionProcessed(MultiversXUnityTools.OperationStatus operationStatus, string message)
 {
      if (operationStatus == OperationStatus.Complete)
      {
            //after a transaction is processed, refresh account balance
-           Manager.RefreshAccount(RefreshDone);
+           MultiversXUnityTools.Manager.RefreshAccount(RefreshDone);
      }
      else
      {
