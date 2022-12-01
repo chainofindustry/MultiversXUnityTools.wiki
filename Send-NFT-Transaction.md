@@ -16,7 +16,7 @@ This loads metadata from all NFTs from the connected wallet. The media files can
 To be more clear, here is a full example of usage:
 ```C#
 //Method call
-ElrondUnityTools.Manager.LoadWalletNFTs(LoadNFTComplete);
+MultiversXUnityTools.Manager.LoadWalletNFTs(LoadNFTComplete);
 
 /// <summary>
 /// Listener triggered when NFT metadata is loaded
@@ -24,9 +24,9 @@ ElrondUnityTools.Manager.LoadWalletNFTs(LoadNFTComplete);
 /// <param name="operationStatus">Completed, In progress or Error</param>
 /// <param name="message">additional message</param>
 /// <param name="allNfts">All metadata properties serialized as NFTMetadata type</param>
-private void LoadNFTComplete(ElrondUnityTools.OperationStatus operationStatus, string message, ElrondUnityTools.NFTMetadata[] allNfts)
+private void LoadNFTComplete(MultiversXUnityTools.OperationStatus operationStatus, string message, MultiversXUnityTools.NFTMetadata[] allNfts)
 {
-      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      if (operationStatus == MultiversXUnityTools.OperationStatus.Complete)
       {
             //after all metadata is loaded display the NFTs
             for (int i = 0; i < allNfts.Length; i++)
@@ -46,7 +46,7 @@ All NFT properties are available inside [NFTMetadata.cs](https://github.com/chai
 
 Here is a simple example of how to download and display the NFT thumbnail
 ```C#
-private void DisplayNft(ElrondUnityTools.NFTMetadata nFTMetadata)
+private void DisplayNft(MultiversXUnityTools.NFTMetadata nFTMetadata)
 {
       //load and display the NFT thumbnail
       //imageHolder is the Image component used to display the image
@@ -87,7 +87,7 @@ To send an NFT transaction, the following API method is used:
 /// <param name="nftNonce">nonce of the NFT, you can get it from metadata</param>
 /// <param name="quantity">number of units to send</param>
 /// <param name="TransactionStatus">Callback to check the transaction status</param>
-public static void SendNFT(string destinationAddress, string collectionIdentifier, int nftNonce, int quantity, UnityAction<OperationStatus, string> TransactionStatus)
+public static void SendNFT(string destinationAddress, string collectionIdentifier, ulong nftNonce, int quantity, UnityAction<OperationStatus, string> TransactionStatus)
 ```
 Usage example:
 
@@ -99,7 +99,7 @@ The nonce parameter shown is in hex format, and it is needed in the decimal form
 0de8 in decimal = 3560
 ```C#
 //Method call
-ElrondUnityTools.Manager.SendNFT("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf", "ADT-8daf0d", 3560, 1, CompleteListener);
+MultiversXUnityTools.Manager.SendNFT("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf", "ADT-8daf0d", 3560, 1, CompleteListener);
 
 
 /// <summary>
