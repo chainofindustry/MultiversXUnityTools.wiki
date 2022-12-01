@@ -107,14 +107,14 @@ MultiversXUnityTools.Manager.SendNFT("erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk
 /// </summary>
 /// <param name="operationStatus">Completed, In progress or Error</param>
 /// <param name="message">if the operation status is complete, the message is the txHash</param>
-private void CompleteListener(ElrondUnityTools.OperationStatus operationStatus, string message)
+private void CompleteListener(MultiversXUnityTools.OperationStatus operationStatus, string message)
 {
-      if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      if (operationStatus == MultiversXUnityTools.OperationStatus.Complete)
       {
            // store the transaction hash for later use
            txHash = message;
            //check the status of the transaction. More details in Check Transaction Status section
-           ElrondUnityTools.Manager.CheckTransactionStatus(txHash, BlockchainTransactionListener, 6);
+           MultiversXUnityTools.Manager.CheckTransactionStatus(txHash, BlockchainTransactionListener, 6);
       }
 }
 ```
