@@ -21,7 +21,7 @@ private double egld = 0.001; //amount of EGLD to send
 //method connected to a button
 public void SendTransaction()
 {
-    ElrondUnityTools.Manager.SendEGLDTransaction(defaultAddress, egld.ToString(), defaultMessage, SigningStatusListener);
+    MultiversXUnityTools.Manager.SendEGLDTransaction(defaultAddress, egld.ToString(), defaultMessage, SigningStatusListener);
 }
 
 /// <summary>
@@ -31,14 +31,14 @@ public void SendTransaction()
 /// <param name="message">if the operation status is complete, the message is the txHash</param>
 private void SigningStatusListener(ElrondUnityTools.OperationStatus operationStatus, string message)
 {
-    if (operationStatus == ElrondUnityTools.OperationStatus.Complete)
+    if (operationStatus == MultiversXUnityTools.OperationStatus.Complete)
     {
         // store the transaction hash for later use
         txHash = message;
         //check the status of the transaction. More details in the next section
-        ElrondUnityTools.Manager.CheckTransactionStatus(txHash, BlockchainTransactionListener, 6);
+        MultiversXUnityTools.Manager.CheckTransactionStatus(txHash, BlockchainTransactionListener, 6);
     }
-    if (operationStatus == ElrondUnityTools.OperationStatus.Error)
+    if (operationStatus == MultiversXUnityTools.OperationStatus.Error)
     {
         //do something
     }
@@ -46,7 +46,7 @@ private void SigningStatusListener(ElrondUnityTools.OperationStatus operationSta
 
 ```
 
-After SendTransaction is called, the Maiar app will receive a notification to sign the transaction. If the user decides to approve the transaction, the signature will be automatically applied, and the transaction will be sent automatically to Elrond Blockchain for processing. In this case, an **operationStatus** of **Complete** will be received.
+After SendTransaction is called, the Maiar app will receive a notification to sign the transaction. If the user decides to approve the transaction, the signature will be automatically applied, and the transaction will be sent automatically to MultiversX Blockchain for processing. In this case, an **operationStatus** of **Complete** will be received.
 If the user declines to sign or an error occurs, an **operationStatus** of **Error** will be received.
 
 This concludes the send EGLD transaction Unity tutorial.
