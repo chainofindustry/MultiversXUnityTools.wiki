@@ -13,11 +13,11 @@ Image profilePicture;
 string address="erd1lgp3ezf2wfkejnu0sm5y9g4x3ad05gr8lfc0g69vvdwwj0wjv0gscv2w4s";
 
 //Method call
-ElrondUnityTools.Manager.LoadImage($"https://id.maiar.com/users/photos/profile/{address}", profilePicture, PictureLoadComplete);
+MultiversXUnityTools.Manager.LoadImage($"https://id.maiar.com/users/photos/profile/{address}", profilePicture, PictureLoadComplete);
 
-private void PictureLoadComplete(ElrondUnityTools.OperationStatus status, string message)
+private void PictureLoadComplete(MultiversXUnityTools.OperationStatus status, string message)
 {
-      if (status == ElrondUnityTools.OperationStatus.Complete)
+      if (status == MultiversXUnityTools.OperationStatus.Complete)
       {
             //activate your image
       }
