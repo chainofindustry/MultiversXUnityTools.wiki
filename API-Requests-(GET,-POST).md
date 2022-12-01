@@ -12,9 +12,13 @@ The official APIs and docs can be found here:
 ### Make a GET request
 Get requests are used to receive information from the blockchain. 
 ```C#
+/// <summary>
+/// Generic API Get request
+/// </summary>
+/// <typeparam name="T">Return type</typeparam>
 /// <param name="url">Get API url</param>
-/// <param name="CompleteMethod">Complete listener (operation status, error message, return data)</param>
-public static void GetRequest(string url, UnityAction<OperationStatus, string, string> CompleteMethod)
+/// <param name="CompleteMethod">Complete listener (operation status, error message, return data</param>
+public static void GetRequest<T>(string url, UnityAction<OperationStatus, string, T> CompleteMethod)
 ```
 Here is a simple example used to get the info about an erd address.
 ```C#
@@ -22,35 +26,32 @@ Here is a simple example used to get the info about an erd address.
 string url = "https://devnet-api.elrond.com/accounts/erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf";
 
 //make the Get request
-ElrondUnityTools.Manager.GetRequest(url, CompleteMethod);
+Manager.GetRequest<AccountDto>(url, CompleteMethodGet);
 
 //receive the result inside Complete Method
-private void CompleteMethod(ElrondUnityTools.OperationStatus operationStatus, string message, string resultJson)
+private void CompleteMethodGet(OperationStatus operationStatus, string message, AccountDto result)
 {
-      if(operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      if (operationStatus == OperationStatus.Complete)
       {
-            Debug.Log(resultJson);
+            Debug.Log(result.Address);
       }
       else
       {
-            Debug.LogError(message + " " + resultJson);
+            Debug.LogError(message + " " + result);
       }
 }
 ```
-The result will always be a json file. 
-In this case it looks like this:
-```C#
-{"address":"erd1jza9qqw0l24svfmm2u8wj24gdf84hksd5xrctk0s0a36leyqptgs5whlhf","balance":"213000000000000000","nonce":0,"shard":1,"rootHash":"Z/OOLNyL3UhuI+zK98Mq2cW4ypMy0OSHCYuUe0J4fSI=","txCount":80,"scrCount":0,"developerReward":"0"}
-```
-Json string can be deserialized as a class and data can be used as needed.
 
 ### Make a POST request
 Post requests are used to send information to the blockchain and receive a response. 
 ```C#
+/// <summary>
+/// Make a POST request to MultiversX APIs
+/// </summary>
 /// <param name="url">Post url</param>
 /// <param name="jsonData">json data to send</param>
 /// <param name="CompleteMethod">Complete listener (operation status, error message, return data)</param>
-public static void PostRequest(string url, string jsonData, UnityAction<OperationStatus, string, string> CompleteMethod)
+public static void PostRequest<T>(string url, string jsonData, UnityAction<OperationStatus, string, T> CompleteMethod)
 ``` 
 Here is a simple example on how to get the gas cost for a transaction before submitting it to the blockchain:
 
@@ -72,25 +73,21 @@ string json = "{" +
               "}";
 
 //Make the Post request 
-ElrondUnityTools.Manager.PostRequest(url, json, CompleteMethod);
+MultiversXUnityTools.Manager.PostRequest(url, json, CompleteMethod);
 
 //receive the result inside Complete Method
-private void CompleteMethod(ElrondUnityTools.OperationStatus operationStatus, string message, string resultJson)
+private void CompleteMethod(OperationStatus operationStatus, string message, TransactionCostDataDto result)
 {
-      if(operationStatus == ElrondUnityTools.OperationStatus.Complete)
+      if (operationStatus == OperationStatus.Complete)
       {
-            Debug.Log(resultJson);
+            Debug.Log(result.TxGasUnits);
       }
       else
       {
-            Debug.LogError(message + " " + resultJson);
+            Debug.LogError(message + " " + result.ReturnMessage);
       }
 }
 ```
 
-The result will always be a json file. In this case it looks like this:
-```C#
-{"data":{"txGasUnits":69500,"returnMessage":"","smartContractResults":null},"error":"","code":"successful"}
-```
 
 Using these Get and Post methods, complex blockchain scenarios can be created. Get and Post can be used not with just the oficial APIs but with custom APIs that might be created by 3rd party developers.
